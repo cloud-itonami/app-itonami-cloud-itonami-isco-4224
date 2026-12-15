@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4224
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hotelreceptionisco4224.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4224")
+  (:iri-base "https://itonami.cloud/ns/hotel-reception-isco-4224#")
+
+  (class :hotel-reception-isco-4224/GuestStayRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/stayId)
+    (:required [:hotel-reception-isco-4224/stayId :hotel-reception-isco-4224/guestName :hotel-reception-isco-4224/checkInTimestamp :hotel-reception-isco-4224/checkOutTimestamp :hotel-reception-isco-4224/roomNumber :hotel-reception-isco-4224/disclosureConsentGranted :hotel-reception-isco-4224/entryId :hotel-reception-isco-4224/checkId])
+    (:invariant "For every KeyCardDispenseEvent where governorApproved is false, there must exist an AuditLedgerEntry with governorDecision equal to 'denied'")
+    (:meaning "Enforces that no high or safety-critical robot action proceeds without human sign-off recorded in the audit ledger."))
+
+  (class :hotel-reception-isco-4224/LuggageHandlingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/taskId)
+    (:required [:hotel-reception-isco-4224/taskId :hotel-reception-isco-4224/guestStayId :hotel-reception-isco-4224/status :hotel-reception-isco-4224/weightKg :hotel-reception-isco-4224/dispatchedAt :hotel-reception-isco-4224/completedAt :hotel-reception-isco-4224/stayId])
+    (:invariant "For every AuditLedgerEntry with actionType 'disclosure', the referenced GuestStayRecord must have disclosureConsentGranted equal to true.")
+    (:meaning "Guarantees that guest stay information is never disclosed without explicit consent."))
+
+  (class :hotel-reception-isco-4224/KeyCardDispenseEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/dispenseId)
+    (:required [:hotel-reception-isco-4224/dispenseId :hotel-reception-isco-4224/guestStayId :hotel-reception-isco-4224/roomNumber :hotel-reception-isco-4224/dispensedAt :hotel-reception-isco-4224/robotOperatorId :hotel-reception-isco-4224/governorApproved :hotel-reception-isco-4224/stayId :hotel-reception-isco-4224/policyId])
+    (:invariant "For every LuggageHandlingTask where status is 'completed', completedAt must be non-null and dispatchedAt must be non-null.")
+    (:meaning "Ensures that luggage handling tasks are only marked completed when the robot has physically finished."))
+
+  (class :hotel-reception-isco-4224/ReceptionGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/policyId)
+    (:required [:hotel-reception-isco-4224/policyId :hotel-reception-isco-4224/policyName :hotel-reception-isco-4224/riskLevel :hotel-reception-isco-4224/requiresHumanSignOff :hotel-reception-isco-4224/activeFrom :hotel-reception-isco-4224/activeUntil])
+    (:invariant "For every ReservationSecurityCheck where overrideAuthorized is true, overrideAuthorizedBy must be a non-empty string.")
+    (:meaning "Prevents unauthorized security overrides from being recorded."))
+
+  (class :hotel-reception-isco-4224/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/entryId)
+    (:required [:hotel-reception-isco-4224/entryId :hotel-reception-isco-4224/actionType :hotel-reception-isco-4224/actorId :hotel-reception-isco-4224/governorDecision :hotel-reception-isco-4224/recordedAt :hotel-reception-isco-4224/tamperEvidenced])
+    (:invariant "For every AuditLedgerEntry, tamperEvidenced must be true and recordedAt must equal the timestamp at which the entry was first persisted.")
+    (:meaning "Ensures audit entries cannot be modified after recording."))
+
+  (class :hotel-reception-isco-4224/ReservationSecurityCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:hotel-reception-isco-4224/DomainGovernedArtifact])
+    (:primary-key :hotel-reception-isco-4224/checkId)
+    (:required [:hotel-reception-isco-4224/checkId :hotel-reception-isco-4224/guestStayId :hotel-reception-isco-4224/checkResult :hotel-reception-isco-4224/checkedAt :hotel-reception-isco-4224/overrideAuthorized :hotel-reception-isco-4224/overrideAuthorizedBy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A security verification performed on a reservation before guest check-in or key-card dispensing."))
+
+  (relation :hotel-reception-isco-4224/guestStayHasLuggageTask
+    (:from :hotel-reception-isco-4224/GuestStayRecord)
+    (:to :hotel-reception-isco-4224/LuggageHandlingTask)
+    (:foreign-key :hotel-reception-isco-4224/stayId))
+
+  (relation :hotel-reception-isco-4224/guestStayHasKeyCardEvent
+    (:from :hotel-reception-isco-4224/GuestStayRecord)
+    (:to :hotel-reception-isco-4224/KeyCardDispenseEvent)
+    (:foreign-key :hotel-reception-isco-4224/stayId))
+
+  (relation :hotel-reception-isco-4224/governorPolicyGatesKeyCardEvent
+    (:from :hotel-reception-isco-4224/ReceptionGovernorPolicy)
+    (:to :hotel-reception-isco-4224/KeyCardDispenseEvent)
+    (:foreign-key :hotel-reception-isco-4224/policyId))
+
+  (relation :hotel-reception-isco-4224/auditEntryReferencesGuestStay
+    (:from :hotel-reception-isco-4224/AuditLedgerEntry)
+    (:to :hotel-reception-isco-4224/GuestStayRecord)
+    (:foreign-key :hotel-reception-isco-4224/entryId))
+
+  (relation :hotel-reception-isco-4224/reservationCheckBelongsToStay
+    (:from :hotel-reception-isco-4224/ReservationSecurityCheck)
+    (:to :hotel-reception-isco-4224/GuestStayRecord)
+    (:foreign-key :hotel-reception-isco-4224/checkId))
+
+  (action :hotel-reception-isco-4224/initiate-guest-check-in
+    (:target :hotel-reception-isco-4224/GuestStayRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation."))
+
+  (action :hotel-reception-isco-4224/dispatch-luggage-robot
+    (:target :hotel-reception-isco-4224/LuggageHandlingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a pending luggage handling task to the check-in-assist robot for execution under governor gating."))
+
+  (action :hotel-reception-isco-4224/approve-governor-override
+    (:target :hotel-reception-isco-4224/ReceptionGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human sign-off for a high or safety-critical action that requires governor override authorization."))
+
+  (action :hotel-reception-isco-4224/record-audit-entry
+    (:target :hotel-reception-isco-4224/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable tamper-evident entry to the audit ledger for a governance decision or robot action."))
+
+  (action :hotel-reception-isco-4224/perform-reservation-security-check
+    (:target :hotel-reception-isco-4224/ReservationSecurityCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a security verification on a reservation before allowing check-in or key-card dispensing."))
+
+)

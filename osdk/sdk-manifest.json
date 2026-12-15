@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4224",
+  "ontologySha256": "94d42ef92069e4936b7f53b990f50b0a3f0382d426c4fd595933c478f37cb368",
+  "ontologyMetadataSha256": "cdaeba3252113d7acfa03272efe4f8ef8676838904b01fb1e444eec4f13c5ada",
+  "sdkTreeSha256": "f7ea9018483ef5e4c5536670e2301af9f082db1fe6eecc7ba6bde507668a4303",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "be2191c92cff7ad2eff2fb72f830391c103b74622a2eff636be8c72d463b2f1a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5f9cb7da5500c63754c3a3ebcb9ccfa26547de9502a5dafb3c8ef08a785c2127"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "450456cc23d34acae5f35e77279b809064e249e776e39fe8bdb1fc4c030ca3cf"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorOverride.ts",
+      "sha256": "8c538b97f35d3e17af9fbb80f16bfc8fe876c7e2a5db8992860b8b124f229288"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchLuggageRobot.ts",
+      "sha256": "ae85c114a31c3231ef2dae36b3812ba96d6b053b09d59e92d1812436b724828f"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateGuestCheckIn.ts",
+      "sha256": "01d99bd7a77c49de2eb4d60422843af52f89c14134a86a597a50ee08e2520303"
+    },
+    {
+      "path": "sdk/ontology/actions/performReservationSecurityCheck.ts",
+      "sha256": "75fdf65380e0c6d4e7688124f021ba48ab1db75ac91c9021abefa8acf45564e4"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "e08472b03c5dd004caec9e335e7c47f6a9219545d172229983120eccc4a3c056"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a02db6c5988760b04a39649feadbd45cdf7ef388775d3300b142e024b6895826"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "34f3cb041c3b9e960c18d4db1fe16721a9d352c5f2af96667dff6cd24336be04"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "de61b0eceafd79598ba0768450c6a98880bc0146216bee58554320bc4016861d"
+    },
+    {
+      "path": "sdk/ontology/objects/GuestStayRecord.ts",
+      "sha256": "6ecf177604bbd4e7333d761ff3a1c47c1d17a1bd6c17e5c034b817f6688433d0"
+    },
+    {
+      "path": "sdk/ontology/objects/KeyCardDispenseEvent.ts",
+      "sha256": "6c8e8841f8b6407a5a9950cea36151c394f73ec65b21a36f2be7b5f1a19a6512"
+    },
+    {
+      "path": "sdk/ontology/objects/LuggageHandlingTask.ts",
+      "sha256": "27975fc06e213ecb9d43421af68a95a4d660a93ea65fdbde634df6e883f82a42"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceptionGovernorPolicy.ts",
+      "sha256": "505fa4c9105d587555fbee3c695a1716e25f3ff6d61a92bdcaae17dac05bdbe1"
+    },
+    {
+      "path": "sdk/ontology/objects/ReservationSecurityCheck.ts",
+      "sha256": "58c3d255a9f00eae412b17905fcca143d6a3966119e9604db61aa0c6d4a2e501"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
