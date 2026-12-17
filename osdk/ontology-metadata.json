@@ -1,32 +1,41 @@
 {
   "actionTypes": {
-    "approve-governor-override": {
-      "apiName": "approve-governor-override",
-      "description": "Records human sign-off for a high or safety-critical action that requires governor override authorization.",
-      "displayName": "Approve Governor Override",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISCO-4224 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "ReceptionGovernorPolicy",
+          "objectTypeApiName": "Isco4224SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "activeFrom": {
+        "canonicalParentScheme": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActiveFrom",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "activeUntil": {
+        "codebookDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActiveUntil",
-          "required": false,
+          "displayName": "CodebookDigest",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,39 +118,48 @@
             }
           }
         },
-        "policyId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "policyName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "requiresHumanSignOff": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RequiresHumanSignOff",
-          "required": true,
-          "typeClasses": []
-        },
-        "riskLevel": {
+        "revisionLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RiskLevel",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -164,26 +182,35 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-governor-override",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "dispatch-luggage-robot": {
-      "apiName": "dispatch-luggage-robot",
-      "description": "Assigns a pending luggage handling task to the check-in-assist robot for execution under governor gating.",
-      "displayName": "Dispatch Luggage Robot",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISCO-4224.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "LuggageHandlingTask",
+          "objectTypeApiName": "Isco4224CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -196,13 +223,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatchedAt": {
+        "crosswalkEdgeId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DispatchedAt",
-          "required": false,
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,39 +303,48 @@
             }
           }
         },
-        "guestStayId": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GuestStayId",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "stayId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StayId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "taskId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TaskId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -329,240 +365,55 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "weightKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WeightKg",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.dispatch-luggage-robot",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "initiate-guest-check-in": {
-      "apiName": "initiate-guest-check-in",
-      "description": "Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation.",
-      "displayName": "Initiate Guest Check-In",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISCO-4224 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "GuestStayRecord",
+          "objectTypeApiName": "Isco4224ConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "checkId": {
+        "canonicalLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckId",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "checkInTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CheckInTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkOutTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CheckOutTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "disclosureConsentGranted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DisclosureConsentGranted",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
+        "classificationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "guestName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GuestName",
+          "displayName": "ClassificationCode",
           "required": true,
           "typeClasses": []
         },
-        "roomNumber": {
+        "conceptNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoomNumber",
-          "required": false,
-          "typeClasses": []
-        },
-        "stayId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StayId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.initiate-guest-check-in",
-      "status": "ACTIVE"
-    },
-    "perform-reservation-security-check": {
-      "apiName": "perform-reservation-security-check",
-      "description": "Executes a security verification on a reservation before allowing check-in or key-card dispensing.",
-      "displayName": "Perform Reservation Security Check",
-      "operations": [
-        {
-          "objectTypeApiName": "ReservationSecurityCheck",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "checkId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CheckId",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkResult": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CheckResult",
-          "required": true,
-          "typeClasses": []
-        },
-        "checkedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CheckedAt",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -646,197 +497,48 @@
             }
           }
         },
-        "guestStayId": {
+        "hierarchyDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GuestStayId",
-          "required": true,
-          "typeClasses": []
-        },
-        "overrideAuthorized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "OverrideAuthorized",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "overrideAuthorizedBy": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OverrideAuthorizedBy",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.perform-reservation-security-check",
-      "status": "ACTIVE"
-    },
-    "record-audit-entry": {
-      "apiName": "record-audit-entry",
-      "description": "Appends an immutable tamper-evident entry to the audit ledger for a governance decision or robot action.",
-      "displayName": "Record Audit Entry",
-      "operations": [
-        {
-          "objectTypeApiName": "AuditLedgerEntry",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActionType",
-          "required": true,
-          "typeClasses": []
-        },
-        "actorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governorDecision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernorDecision",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RecordedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "tamperEvidenced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TamperEvidenced",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -859,123 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.record-audit-entry",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "AuditLedgerEntry": {
+    "Isco4224ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,46 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedStays",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco4224SchemeEntry.scheme-to-concept-nodes.Isco4224ConceptNode",
+          "objectTypeApiName": "Isco4224SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "referencedStays",
-          "linkTypeRid": "ri.AuditLedgerEntry.audit-entry-references-guest-stay.GuestStayRecord",
-          "objectTypeApiName": "GuestStayRecord",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isco4224ConceptNode.concept-to-crosswalk-edges.Isco4224CrosswalkEdge",
+          "objectTypeApiName": "Isco4224CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "AuditLedgerEntry",
+        "apiName": "Isco4224ConceptNode",
         "datasources": [],
-        "description": "An immutable entry in the audit ledger recording governance decisions and robot actions.",
-        "displayName": "Audit Ledger Entry",
+        "description": "Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.",
+        "displayName": "ISCO-4224 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "actionType": {
+          "canonicalLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActionType",
-            "rid": "ri.AuditLedgerEntry.actionType",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isco4224ConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.AuditLedgerEntry.actorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco4224ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isco4224ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco4224ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1035,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.AuditLedgerEntry.createdAt",
+            "rid": "ri.Isco4224ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1047,19 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.AuditLedgerEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.AuditLedgerEntry.entryId",
+            "rid": "ri.Isco4224ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1071,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.AuditLedgerEntry.executionMode",
+            "rid": "ri.Isco4224ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1083,43 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "rid": "ri.Isco4224ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorDecision": {
+          "hierarchyDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isco4224ConceptNode.hierarchyDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernorDecision",
-            "rid": "ri.AuditLedgerEntry.governorDecision",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco4224ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "parentConceptCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.AuditLedgerEntry.recordedAt",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isco4224ConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tamperEvidenced": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "TamperEvidenced",
-            "rid": "ri.AuditLedgerEntry.tamperEvidenced",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco4224ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco4224ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1131,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "rid": "ri.Isco4224ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1143,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "rid": "ri.Isco4224ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1151,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.AuditLedgerEntry",
+        "rid": "ri.Isco4224ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "GuestStayRecord": {
+    "Isco4224CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,84 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "luggageTasks",
-          "cardinality": "MANY",
-          "displayName": "luggageTasks",
-          "linkTypeRid": "ri.GuestStayRecord.guest-stay-has-luggage-task.LuggageHandlingTask",
-          "objectTypeApiName": "LuggageHandlingTask",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "keyCardEvents",
-          "cardinality": "MANY",
-          "displayName": "keyCardEvents",
-          "linkTypeRid": "ri.GuestStayRecord.guest-stay-has-key-card-event.KeyCardDispenseEvent",
-          "objectTypeApiName": "KeyCardDispenseEvent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "auditEntries",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "auditEntries",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.AuditLedgerEntry.audit-entry-references-guest-stay.GuestStayRecord",
-          "objectTypeApiName": "AuditLedgerEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "guestStay",
-          "cardinality": "ONE",
-          "displayName": "guestStay",
-          "foreignKeyPropertyApiName": "checkId",
-          "linkTypeRid": "ri.ReservationSecurityCheck.reservation-check-belongs-to-stay.GuestStayRecord",
-          "objectTypeApiName": "ReservationSecurityCheck",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isco4224ConceptNode.concept-to-crosswalk-edges.Isco4224CrosswalkEdge",
+          "objectTypeApiName": "Isco4224ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "GuestStayRecord",
+        "apiName": "Isco4224CrosswalkEdge",
         "datasources": [],
-        "description": "A record of a guest's stay at the hotel reception, including check-in, check-out, and disclosure events.",
-        "displayName": "Guest Stay Record",
+        "description": "Deterministic typed crosswalk link connecting ISCO-4224 concepts to external registries.",
+        "displayName": "ISCO-4224 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stayId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "checkId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckId",
-            "rid": "ri.GuestStayRecord.checkId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco4224CrosswalkEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkInTimestamp": {
+          "conceptNodeId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CheckInTimestamp",
-            "rid": "ri.GuestStayRecord.checkInTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "checkOutTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CheckOutTimestamp",
-            "rid": "ri.GuestStayRecord.checkOutTimestamp",
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isco4224CrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1258,19 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.GuestStayRecord.createdAt",
+            "rid": "ri.Isco4224CrosswalkEdge.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disclosureConsentGranted": {
+          "crosswalkEdgeId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DisclosureConsentGranted",
-            "rid": "ri.GuestStayRecord.disclosureConsentGranted",
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isco4224CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1282,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.GuestStayRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.GuestStayRecord.entryId",
+            "rid": "ri.Isco4224CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1306,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.GuestStayRecord.executionMode",
+            "rid": "ri.Isco4224CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1318,43 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.GuestStayRecord.governanceStatus",
+            "rid": "ri.Isco4224CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "guestName": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GuestName",
-            "rid": "ri.GuestStayRecord.guestName",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isco4224CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roomNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoomNumber",
-            "rid": "ri.GuestStayRecord.roomNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco4224CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stayId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StayId",
-            "rid": "ri.GuestStayRecord.stayId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco4224CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isco4224CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isco4224CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1366,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.GuestStayRecord.updatedAt",
+            "rid": "ri.Isco4224CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1378,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.GuestStayRecord.validationDigest",
+            "rid": "ri.Isco4224CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1386,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.GuestStayRecord",
+        "rid": "ri.Isco4224CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "stayId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "KeyCardDispenseEvent": {
+    "Isco4224Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1404,254 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "guestStay",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "guestStay",
-          "foreignKeyPropertyApiName": "stayId",
-          "linkTypeRid": "ri.GuestStayRecord.guest-stay-has-key-card-event.KeyCardDispenseEvent",
-          "objectTypeApiName": "GuestStayRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingPolicy",
-          "cardinality": "ONE",
-          "displayName": "governingPolicy",
-          "foreignKeyPropertyApiName": "policyId",
-          "linkTypeRid": "ri.ReceptionGovernorPolicy.governor-policy-gates-key-card-event.KeyCardDispenseEvent",
-          "objectTypeApiName": "ReceptionGovernorPolicy",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isco4224SchemeEntry.scheme-to-receipts.Isco4224Receipt",
+          "objectTypeApiName": "Isco4224SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "KeyCardDispenseEvent",
+        "apiName": "Isco4224Receipt",
         "datasources": [],
-        "description": "An event recording the dispensing of a room key card by the check-in-assist robot.",
-        "displayName": "Key Card Dispense Event",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISCO-4224.",
+        "displayName": "ISCO-4224 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dispenseId",
+        "primaryKey": "receiptId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.KeyCardDispenseEvent.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispenseId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DispenseId",
-            "rid": "ri.KeyCardDispenseEvent.dispenseId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispensedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DispensedAt",
-            "rid": "ri.KeyCardDispenseEvent.dispensedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.KeyCardDispenseEvent.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.KeyCardDispenseEvent.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.KeyCardDispenseEvent.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governorApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GovernorApproved",
-            "rid": "ri.KeyCardDispenseEvent.governorApproved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "guestStayId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GuestStayId",
-            "rid": "ri.KeyCardDispenseEvent.guestStayId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "policyId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PolicyId",
-            "rid": "ri.KeyCardDispenseEvent.policyId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "robotOperatorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RobotOperatorId",
-            "rid": "ri.KeyCardDispenseEvent.robotOperatorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "roomNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RoomNumber",
-            "rid": "ri.KeyCardDispenseEvent.roomNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stayId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StayId",
-            "rid": "ri.KeyCardDispenseEvent.stayId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.KeyCardDispenseEvent.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.KeyCardDispenseEvent.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.KeyCardDispenseEvent",
-        "status": "ACTIVE",
-        "titleProperty": "dispenseId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "LuggageHandlingTask": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "guestStay",
-          "cardinality": "ONE",
-          "displayName": "guestStay",
-          "foreignKeyPropertyApiName": "stayId",
-          "linkTypeRid": "ri.GuestStayRecord.guest-stay-has-luggage-task.LuggageHandlingTask",
-          "objectTypeApiName": "GuestStayRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "LuggageHandlingTask",
-        "datasources": [],
-        "description": "A task assigned to the check-in-assist robot for handling guest luggage.",
-        "displayName": "Luggage Handling Task",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "taskId",
-        "properties": {
-          "completedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CompletedAt",
-            "rid": "ri.LuggageHandlingTask.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco4224Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1663,19 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.LuggageHandlingTask.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispatchedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DispatchedAt",
-            "rid": "ri.LuggageHandlingTask.dispatchedAt",
+            "rid": "ri.Isco4224Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1687,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.LuggageHandlingTask.egressPermitted",
+            "rid": "ri.Isco4224Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1699,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.LuggageHandlingTask.executionMode",
+            "rid": "ri.Isco4224Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1711,55 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.LuggageHandlingTask.governanceStatus",
+            "rid": "ri.Isco4224Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "guestStayId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GuestStayId",
-            "rid": "ri.LuggageHandlingTask.guestStayId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco4224Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.LuggageHandlingTask.status",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isco4224Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stayId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StayId",
-            "rid": "ri.LuggageHandlingTask.stayId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco4224Receipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "taskId": {
+          "rootCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TaskId",
-            "rid": "ri.LuggageHandlingTask.taskId",
+            "displayName": "RootCid",
+            "rid": "ri.Isco4224Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco4224Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isco4224Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1771,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.LuggageHandlingTask.updatedAt",
+            "rid": "ri.Isco4224Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1783,19 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.LuggageHandlingTask.validationDigest",
+            "rid": "ri.Isco4224Receipt.validationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weightKg": {
+          "verifiedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "WeightKg",
-            "rid": "ri.LuggageHandlingTask.weightKg",
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isco4224Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1803,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.LuggageHandlingTask",
+        "rid": "ri.Isco4224Receipt",
         "status": "ACTIVE",
-        "titleProperty": "taskId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ReceptionGovernorPolicy": {
+    "Isco4224SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1821,46 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "gatedEvents",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "gatedEvents",
-          "linkTypeRid": "ri.ReceptionGovernorPolicy.governor-policy-gates-key-card-event.KeyCardDispenseEvent",
-          "objectTypeApiName": "KeyCardDispenseEvent",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isco4224SchemeEntry.scheme-to-concept-nodes.Isco4224ConceptNode",
+          "objectTypeApiName": "Isco4224ConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isco4224SchemeEntry.scheme-to-receipts.Isco4224Receipt",
+          "objectTypeApiName": "Isco4224Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco4224-to-repository-anchor.Isco4224SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco4224-to-canonical-parent.Isco4224SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ReceptionGovernorPolicy",
+        "apiName": "Isco4224SchemeEntry",
         "datasources": [],
-        "description": "A policy rule enforced by the Hotel Reception Governor to gate robot actions.",
-        "displayName": "Reception Governor Policy",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-4224).",
+        "displayName": "ISCO-4224 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "policyId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "activeFrom": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ActiveFrom",
-            "rid": "ri.ReceptionGovernorPolicy.activeFrom",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isco4224SchemeEntry.canonicalParentScheme",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "activeUntil": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ActiveUntil",
-            "rid": "ri.ReceptionGovernorPolicy.activeUntil",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isco4224SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isco4224SchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -1872,7 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ReceptionGovernorPolicy.createdAt",
+            "rid": "ri.Isco4224SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1884,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ReceptionGovernorPolicy.egressPermitted",
+            "rid": "ri.Isco4224SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1896,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ReceptionGovernorPolicy.executionMode",
+            "rid": "ri.Isco4224SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1908,55 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ReceptionGovernorPolicy.governanceStatus",
+            "rid": "ri.Isco4224SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyId",
-            "rid": "ri.ReceptionGovernorPolicy.policyId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isco4224SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyName",
-            "rid": "ri.ReceptionGovernorPolicy.policyName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isco4224SchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresHumanSignOff": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "RequiresHumanSignOff",
-            "rid": "ri.ReceptionGovernorPolicy.requiresHumanSignOff",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "riskLevel": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskLevel",
-            "rid": "ri.ReceptionGovernorPolicy.riskLevel",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isco4224SchemeEntry.revisionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeCode",
+            "rid": "ri.Isco4224SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isco4224SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1968,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ReceptionGovernorPolicy.updatedAt",
+            "rid": "ri.Isco4224SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1980,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ReceptionGovernorPolicy.validationDigest",
+            "rid": "ri.Isco4224SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1988,184 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ReceptionGovernorPolicy",
+        "rid": "ri.Isco4224SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "policyId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ReservationSecurityCheck": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "securityChecks",
+          "apiName": "isco4224GovernedRecords",
           "cardinality": "MANY",
-          "displayName": "securityChecks",
-          "linkTypeRid": "ri.ReservationSecurityCheck.reservation-check-belongs-to-stay.GuestStayRecord",
-          "objectTypeApiName": "GuestStayRecord",
+          "displayName": "isco4224GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco4224-to-repository-anchor.Isco4224SchemeEntry",
+          "objectTypeApiName": "Isco4224SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ReservationSecurityCheck",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A security verification performed on a reservation before guest check-in or key-card dispensing.",
-        "displayName": "Reservation Security Check",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "checkId",
+        "primaryKey": "repoId",
         "properties": {
-          "checkId": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckId",
-            "rid": "ri.ReservationSecurityCheck.checkId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkResult": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckResult",
-            "rid": "ri.ReservationSecurityCheck.checkResult",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CheckedAt",
-            "rid": "ri.ReservationSecurityCheck.checkedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ReservationSecurityCheck.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ReservationSecurityCheck.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ReservationSecurityCheck.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ReservationSecurityCheck.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "guestStayId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GuestStayId",
-            "rid": "ri.ReservationSecurityCheck.guestStayId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "overrideAuthorized": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "OverrideAuthorized",
-            "rid": "ri.ReservationSecurityCheck.overrideAuthorized",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "overrideAuthorizedBy": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OverrideAuthorizedBy",
-            "rid": "ri.ReservationSecurityCheck.overrideAuthorizedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ReservationSecurityCheck.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ReservationSecurityCheck.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2173,59 +1614,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ReservationSecurityCheck",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "checkId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isco4224SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isco4224SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isco4224-to-canonical-parent.Isco4224SchemeEntry",
+          "objectTypeApiName": "Isco4224SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsco4224",
-    "description": "Governed ontology for an independent hotel receptionist practice where a check-in-assist robot performs luggage handling and key-card dispensing under a governor-gated actor model, with guest-service",
-    "displayName": "Hotel Reception Practice Ontology",
+    "description": "ISCO-4224: cloud-itonami-isco-4224",
+    "displayName": "ISCO-4224 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
