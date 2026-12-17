@@ -8,26 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateGuestCheckIn {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkId: {
-      displayName: 'CheckId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    checkInTimestamp: {
-      displayName: 'CheckInTimestamp';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    checkOutTimestamp: {
-      displayName: 'CheckOutTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,23 +35,11 @@ export namespace initiateGuestCheckIn {
       nullable: false;
       type: 'timestamp';
     };
-    disclosureConsentGranted: {
-      displayName: 'DisclosureConsentGranted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,20 +53,32 @@ export namespace initiateGuestCheckIn {
       nullable: false;
       type: 'string';
     };
-    guestName: {
-      displayName: 'GuestName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    roomNumber: {
-      displayName: 'RoomNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    stayId: {
-      displayName: 'StayId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,32 +98,32 @@ export namespace initiateGuestCheckIn {
   };
 
   /**
-   * Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation.
+   * Confirm ISCO-4224 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly checkId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkInTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkOutTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disclosureConsentGranted?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roomNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stayId: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace initiateGuestCheckIn {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation.
+     * Confirm ISCO-4224 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateGuestCheckIn.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateGuestCheckIn.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation.
+ * Confirm ISCO-4224 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [checkId]
- * @param {ActionParam.PrimitiveType<"timestamp">} checkInTimestamp
- * @param {ActionParam.PrimitiveType<"timestamp">} checkOutTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [disclosureConsentGranted]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestName
- * @param {ActionParam.PrimitiveType<"string">} [roomNumber]
- * @param {ActionParam.PrimitiveType<"string">} stayId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateGuestCheckIn extends ActionDefinition<initiateGuestCheckIn.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateGuestCheckIn';
-    description: 'Creates a new guest stay record and triggers the robot to begin luggage handling and key-card dispensing preparation.';
-    displayName: 'Initiate Guest Check-In';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-4224 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      GuestStayRecord: {
+      Isco4224SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateGuestCheckIn.ParamsDefinition;
-    rid: 'ri.action.initiate-guest-check-in';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-guest-check-in';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: initiateGuestCheckIn.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'initiateGuestCheckIn';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'initiate-guest-check-in';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateGuestCheckIn: initiateGuestCheckIn = {
-  apiName: 'initiateGuestCheckIn',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'initiate-guest-check-in',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

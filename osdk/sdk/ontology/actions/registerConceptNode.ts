@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace performReservationSecurityCheck {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkedAt: {
-      displayName: 'CheckedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    checkId: {
-      displayName: 'CheckId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    checkResult: {
-      displayName: 'CheckResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,20 +59,32 @@ export namespace performReservationSecurityCheck {
       nullable: false;
       type: 'string';
     };
-    guestStayId: {
-      displayName: 'GuestStayId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    overrideAuthorized: {
-      displayName: 'OverrideAuthorized';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    overrideAuthorizedBy: {
-      displayName: 'OverrideAuthorizedBy';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +104,16 @@ export namespace performReservationSecurityCheck {
   };
 
   /**
-   * Executes a security verification on a reservation before allowing check-in or key-card dispensing.
+   * Deterministically register a ISCO-4224 concept node from the official codebook.
    */
   export interface Params {
-    readonly checkedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkResult: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace performReservationSecurityCheck {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guestStayId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly overrideAuthorized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly overrideAuthorizedBy?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace performReservationSecurityCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a security verification on a reservation before allowing check-in or key-card dispensing.
+     * Deterministically register a ISCO-4224 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: performReservationSecurityCheck.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<performReservationSecurityCheck.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Executes a security verification on a reservation before allowing check-in or key-card dispensing.
+ * Deterministically register a ISCO-4224 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} checkedAt
- * @param {ActionParam.PrimitiveType<"string">} checkId
- * @param {ActionParam.PrimitiveType<"string">} checkResult
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guestStayId
- * @param {ActionParam.PrimitiveType<"boolean">} [overrideAuthorized]
- * @param {ActionParam.PrimitiveType<"string">} [overrideAuthorizedBy]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface performReservationSecurityCheck extends ActionDefinition<performReservationSecurityCheck.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'performReservationSecurityCheck';
-    description: 'Executes a security verification on a reservation before allowing check-in or key-card dispensing.';
-    displayName: 'Perform Reservation Security Check';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-4224 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ReservationSecurityCheck: {
+      Isco4224ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: performReservationSecurityCheck.ParamsDefinition;
-    rid: 'ri.action.perform-reservation-security-check';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'perform-reservation-security-check';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: performReservationSecurityCheck.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'performReservationSecurityCheck';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'perform-reservation-security-check';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const performReservationSecurityCheck: performReservationSecurityCheck = {
-  apiName: 'performReservationSecurityCheck',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'perform-reservation-security-check',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LuggageHandlingTask } from './LuggageHandlingTask.js';
-import type { KeyCardDispenseEvent } from './KeyCardDispenseEvent.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
-import type { ReservationSecurityCheck } from './ReservationSecurityCheck.js';
+import type { Isco4224ConceptNode } from './Isco4224ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GuestStayRecord {
+export namespace Isco4224CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkId'
-    | 'checkInTimestamp'
-    | 'checkOutTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'disclosureConsentGranted'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestName'
-    | 'roomNumber'
-    | 'stayId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly guestStay: $SingleLinkAccessor<ReservationSecurityCheck>;
-    readonly keyCardEvents: KeyCardDispenseEvent.ObjectSet;
-    readonly luggageTasks: LuggageHandlingTask.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4224ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckInTimestamp'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkInTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CheckOutTimestamp'
-     */
-    readonly checkOutTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +58,15 @@ export namespace GuestStayRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DisclosureConsentGranted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly disclosureConsentGranted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,21 +82,33 @@ export namespace GuestStayRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GuestName'
+     *   display name: 'MappingRelation'
      */
-    readonly guestName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roomNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StayId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stayId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,35 +124,35 @@ export namespace GuestStayRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GuestStayRecord, GuestStayRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4224CrosswalkEdge, Isco4224CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuestStayRecord.Props = keyof GuestStayRecord.Props,
-  > = $Osdk.Instance<GuestStayRecord, OPTIONS, K>;
+    K extends keyof Isco4224CrosswalkEdge.Props = keyof Isco4224CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4224CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuestStayRecord.Props = keyof GuestStayRecord.Props,
+    K extends keyof Isco4224CrosswalkEdge.Props = keyof Isco4224CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GuestStayRecord extends $ObjectTypeDefinition {
+export interface Isco4224CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GuestStayRecord';
-  primaryKeyApiName: 'stayId';
+  apiName: 'Isco4224CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GuestStayRecord.ObjectSet;
-    props: GuestStayRecord.Props;
-    linksType: GuestStayRecord.Links;
-    strictProps: GuestStayRecord.StrictProps;
-    requiredProps: 'stayId';
-    apiName: 'GuestStayRecord';
-    description: "A record of a guest's stay at the hotel reception, including check-in, check-out, and disclosure events.";
-    displayName: 'Guest Stay Record';
+    objectSet: Isco4224CrosswalkEdge.ObjectSet;
+    props: Isco4224CrosswalkEdge.Props;
+    linksType: Isco4224CrosswalkEdge.Links;
+    strictProps: Isco4224CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4224CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4224 concepts to external registries.';
+    displayName: 'ISCO-4224 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,39 +160,30 @@ export interface GuestStayRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      guestStay: $ObjectMetadata.Link<ReservationSecurityCheck, false>;
-      keyCardEvents: $ObjectMetadata.Link<KeyCardDispenseEvent, true>;
-      luggageTasks: $ObjectMetadata.Link<LuggageHandlingTask, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4224ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stayId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckInTimestamp'
+       *   display name: 'ConceptNodeId'
        */
-      checkInTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CheckOutTimestamp'
-       */
-      checkOutTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,21 +193,15 @@ export interface GuestStayRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclosureConsentGranted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      disclosureConsentGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,21 +217,33 @@ export interface GuestStayRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestName'
+       *   display name: 'MappingRelation'
        */
-      guestName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      roomNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StayId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stayId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +257,21 @@ export interface GuestStayRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GuestStayRecord';
+    rid: 'ri.Isco4224CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'stayId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GuestStayRecord = {
+export const Isco4224CrosswalkEdge = {
   type: 'object',
-  apiName: 'GuestStayRecord',
+  apiName: 'Isco4224CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stayId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GuestStayRecord',
+    rid: 'ri.Isco4224CrosswalkEdge',
   },
-} satisfies GuestStayRecord & { internalDoNotUseMetadata: { rid: string } } as GuestStayRecord;
+} satisfies Isco4224CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4224CrosswalkEdge;
